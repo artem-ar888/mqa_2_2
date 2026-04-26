@@ -112,6 +112,32 @@ class ChangeTextTest {
 //        Thread.sleep(5_000)
     }
 
+    @Test
+    fun testChangeTextToEmpty() {
+        val packageName = MODEL_PACKAGE
+        waitForPackage(packageName)
+
+        val actualText = device.findObject(By.res(packageName, "textToBeChanged")).text
+        device.findObject(By.res(packageName, "buttonChange")).click()
+
+        val result = device.findObject(By.res(packageName, "textToBeChanged")).text
+        assertEquals(result, actualText)
+
+//        Thread.sleep(5_000)
+    }
+
+    @Test
+    fun testOpenTextInNewActivity() {
+        val packageName = MODEL_PACKAGE
+        waitForPackage(packageName)
+
+        device.findObject(By.res(packageName, "userInput")).text = textToSet
+        device.findObject(By.res(packageName, "buttonActivity")).click()
+        device.wait(Until.hasObject(By.res(packageName, "text")), TIMEOUT)
+
+        val result = device.findObject(By.res(packageName, "text")).text
+        assertEquals(result, textToSet)
+    }
 }
 
 
